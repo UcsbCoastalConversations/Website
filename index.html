@@ -363,10 +363,14 @@
     const mNames = document.getElementById('mediaNames');
     const mView = document.getElementById('mediaView');
     function showMedia(k) {
-      const m = MEDIA[k];
-      mView.innerHTML = `<div class="eyebrow">${m.pub} · ${m.date}</div><h3>${m.title}</h3><a class="btn" href="${m.url}" target="_blank" rel="noopener noreferrer">Read the article →</a>`;
-      mNames.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === k));
-    }
+        const m = MEDIA[k];
+        mView.style.backgroundImage =
+          `linear-gradient(0deg, rgba(0,0,0,.65), rgba(0,0,0,.05) 65%), url("${m.img}"), linear-gradient(135deg,#263d38,#7d9a8a)`;
+        mView.style.backgroundSize = 'cover';
+        mView.style.backgroundPosition = 'center';
+        mView.innerHTML = `<div class="eyebrow">${m.pub} · ${m.date}</div><h3>${m.title}</h3><a class="btn" href="${m.url}" target="_blank" rel="noopener noreferrer">Read the article →</a>`;
+        mNames.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === k));
+      }
     MEDIA.forEach((m, k) => {
       const b = document.createElement('button');
       b.innerHTML = `${m.pub}<small>${m.date}</small>`;
