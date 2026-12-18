@@ -215,7 +215,7 @@
         <p class="section-note">From Presidential Candidates to NASA Center Directors</p>
       </div>
       <div class="acc" id="acc">
-        <div class="pan on" data-bg="https://img.youtube.com/vi/_fqUgYh6M/maxresdefault.jpg">
+        <div class="pan on" data-bg="https://img.youtube.com/vi/MD_fqUgYh6M/maxresdefault.jpg">
           <div class="vname">Andrew Yang</div>
           <div class="info"><div class="eyebrow">March 2026 · Presidential Candidate</div><h3>Andrew Yang</h3><a class="btn" href="https://www.youtube.com/watch?v=MD_fqUgYh6M" target="_blank" rel="noopener noreferrer">Watch the conversation →</a></div>
         </div>
@@ -263,7 +263,7 @@
       </div>
     </section>
 
-      <section class="section" id="media">
+    <section class="section" id="media">
       <div class="section-head fade-up">
         <div><div class="eyebrow">Press</div><h2 class="section-title">In the <em class="serif">Media</em></h2></div>
         <p class="section-note">Coverage of Coastal Conversations and the guests we bring to campus.</p>
@@ -273,6 +273,61 @@
         <div class="view" id="mediaView"></div>
       </div>
     </section>
+    <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = 'Menu';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Events accordion
+    const acc = document.getElementById('acc');
+    acc.querySelectorAll('.pan').forEach(p => {
+      p.style.backgroundImage = `url("${p.dataset.bg}")`;
+      const open = () => acc.querySelectorAll('.pan').forEach(x => x.classList.toggle('on', x === p));
+      p.addEventListener('mouseenter', open);
+      p.addEventListener('click', open);
+    });
+
+    // In the Media: edit this list to add articles
+    const MEDIA = [
+      { pub: 'Daily Nexus', title: 'Billionaire Tom Steyer speaks at Campbell Hall', date: 'October 22, 2026', url: 'https://dailynexus.com/2026-10-22/billionaire-tom-steyer-speaks-at-campbell-hall/' },
+      { pub: 'UCSBTV', title: 'Tom Steyer Comes to UCSB', date: 'October 14th, 2026', url: 'https://www.instagram.com/p/Dee3rCnBodt/' },
+      { pub: 'Daily Nexus', title: 'NASA directors talk research, funding and future at UCSB', date: 'June 11, 2026', url: 'https://dailynexus.com/2026-06-11/nasa-directors-talk-research-funding-and-future-at-ucsb/' }
+    ];
+    const mNames = document.getElementById('mediaNames');
+    const mView = document.getElementById('mediaView');
+    function showMedia(k) {
+      const m = MEDIA[k];
+      mView.innerHTML = `<div class="eyebrow">${m.pub} · ${m.date}</div><h3>${m.title}</h3><a class="btn" href="${m.url}" target="_blank" rel="noopener noreferrer">Read the article →</a>`;
+      mNames.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === k));
+    }
+    MEDIA.forEach((m, k) => {
+      const b = document.createElement('button');
+      b.innerHTML = `${m.pub}<small>${m.date}</small>`;
+      b.addEventListener('mouseenter', () => showMedia(k));
+      b.addEventListener('click', () => showMedia(k));
+      mNames.appendChild(b);
+    });
+    showMedia(0);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
 
     <section class="section" id="recommend">
       <div class="section-head fade-up">
@@ -330,61 +385,5 @@
     </div>
     <div class="footer-bottom"><span>BRIDGING GENERATIONAL DIALOGUE DIVIDES</span><span>© <span id="year"></span> UC SANTA BARBARA · Coastal Conversations</span></div>
   </footer>
-
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? 'Close' : 'Menu';
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = 'Menu';
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Events accordion
-    const acc = document.getElementById('acc');
-    acc.querySelectorAll('.pan').forEach(p => {
-      p.style.backgroundImage = `url("${p.dataset.bg}")`;
-      const open = () => acc.querySelectorAll('.pan').forEach(x => x.classList.toggle('on', x === p));
-      p.addEventListener('mouseenter', open);
-      p.addEventListener('click', open);
-    });
-
-    // In the Media: edit this list to add articles
-    const MEDIA = [
-      { pub: 'Publication Name', title: 'Article headline goes here', date: 'Month 2026', url: '#' },
-      { pub: 'Publication Name', title: 'Second article headline', date: 'Month 2026', url: '#' },
-      { pub: 'Publication Name', title: 'Third article headline', date: 'Month 2026', url: '#' }
-    ];
-    const mNames = document.getElementById('mediaNames');
-    const mView = document.getElementById('mediaView');
-    function showMedia(k) {
-      const m = MEDIA[k];
-      mView.innerHTML = `<div class="eyebrow">${m.pub} · ${m.date}</div><h3>${m.title}</h3><a class="btn" href="${m.url}" target="_blank" rel="noopener noreferrer">Read the article →</a>`;
-      mNames.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === k));
-    }
-    MEDIA.forEach((m, k) => {
-      const b = document.createElement('button');
-      b.innerHTML = `${m.pub}<small>${m.date}</small>`;
-      b.addEventListener('mouseenter', () => showMedia(k));
-      b.addEventListener('click', () => showMedia(k));
-      mNames.appendChild(b);
-    });
-    showMedia(0);
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-  </script>
 </body>
 </html>
