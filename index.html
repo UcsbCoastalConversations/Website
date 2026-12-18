@@ -117,6 +117,38 @@
     .footer-links { display:flex; flex-wrap:wrap; gap:1rem 1.8rem; }
     .footer-links a { font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; }
     .footer-bottom { display:flex; justify-content:space-between; gap:1rem; border-top:1px solid rgba(255,255,255,.2); padding-top:1.3rem; color:rgba(247,243,234,.6); font-size:.65rem; letter-spacing:.08em; }
+
+    /* Events accordion */
+    .acc { display:flex; gap:.6rem; height:min(540px,62svh); }
+    .pan { position:relative; flex:1; overflow:hidden; color:#fff; cursor:pointer; min-width:0; background:#263d38 center/cover no-repeat; transition:flex .7s cubic-bezier(.2,.7,.2,1); }
+    .pan.on { flex:5; }
+    .pan::before { content:""; position:absolute; inset:0; background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 60%); }
+    .vname { position:absolute; left:50%; bottom:1.5rem; writing-mode:vertical-rl; transform:translateX(-50%) rotate(180deg); font-family:var(--serif); font-size:1.4rem; white-space:nowrap; transition:opacity .3s; }
+    .pan.on .vname { opacity:0; }
+    .pan .info { position:absolute; left:1.6rem; right:1.6rem; bottom:1.6rem; opacity:0; transform:translateY(12px); transition:opacity .5s .2s, transform .5s .2s; }
+    .pan.on .info { opacity:1; transform:none; }
+    .pan .info h3 { font-family:var(--serif); font-weight:400; font-size:clamp(1.6rem,3.5vw,2.8rem); margin:.4rem 0 1rem; }
+    .btn { display:inline-block; border:1px solid currentColor; padding:.8rem 1.2rem; font-size:.64rem; letter-spacing:.18em; text-transform:uppercase; transition:background .25s,color .25s; }
+    .btn:hover { background:#fff; color:#283c38; }
+
+    /* In the Media */
+    .spot { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:clamp(1.5rem,4vw,4rem); align-items:center; }
+    .names { display:flex; flex-direction:column; }
+    .names button { text-align:left; background:none; border:0; border-bottom:1px solid var(--line); padding:1.1rem 0; font-family:var(--serif); font-size:clamp(1.4rem,2.8vw,2.4rem); line-height:1.15; color:var(--muted); cursor:pointer; transition:color .25s,padding .25s; }
+    .names button small { display:block; font-family:var(--sans); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; margin-top:.5rem; }
+    .names button.on, .names button:hover { color:var(--ink); padding-left:.8rem; }
+    .names button.on { color:var(--terracotta); }
+    .view { aspect-ratio:3/2; color:#fff; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding:1.6rem; position:relative; background:linear-gradient(135deg,#263d38,#7d9a8a); }
+    .view > * { position:relative; }
+    .view h3 { font-family:var(--serif); font-weight:400; font-size:clamp(1.5rem,2.8vw,2.4rem); line-height:1.15; margin:.4rem 0 1.2rem; }
+    #media { min-height:0; }
+    @media (max-width:760px) {
+      .acc { flex-direction:column; height:auto; }
+      .pan { flex:none; height:70px; }
+      .pan.on { flex:none; height:340px; }
+      .vname { writing-mode:horizontal-tb; transform:none; left:1.2rem; bottom:1.2rem; }
+      .spot { grid-template-columns:1fr; }
+    }
     .fade-up { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
     .fade-up.visible { opacity:1; transform:translateY(0); }
     @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important}.fade-up{opacity:1;transform:none} }
@@ -154,6 +186,7 @@
         <a href="#events">Events</a>
         <a href="#taste">Get Involved</a>
         <a href="#sponsor">Sponsor Us</a>
+        <a href="#media">In the Media</a>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
     </nav>
@@ -181,22 +214,19 @@
         <div><h2 class="section-title">Previous <em class="serif">Events</em></h2></div>
         <p class="section-note">From Presidential Candidates to NASA Center Directors</p>
       </div>
-      <div class="places">
-        <a class="place-card fade-up" href="https://www.youtube.com/watch?v=MD_fqUgYh6M" target="_blank" rel="noopener noreferrer">
-          <div class="place-image"><img src="images/andrewyang.png" alt="Andrew Yang at Coastal Conversations" loading="lazy"><span class="place-index">01 / ANDREW YANG</span></div>
-          <div class="place-meta"><h3>Andrew Yang</h3><span>March 2026</span></div>
-          <p>Long walks, soft sand, and Pacific blues that seem to go on forever.</p>
-        </a>
-        <a class="place-card fade-up" href="https://www.youtube.com/watch?v=_PWOgHmCAts" target="_blank" rel="noopener noreferrer">
-          <div class="place-image"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=85" alt="NASA conversation at Coastal Conversations" loading="lazy"><span class="place-index">02 / NASA</span></div>
-          <div class="place-meta"><h3>Troy Asher (AFRC) &amp; Richard Cook (JPL)</h3><span>May 2026</span></div>
-          <p>Sunlit tasting rooms, local pours, and afternoons that stretch a little longer.</p>
-        </a>
-        <a class="place-card fade-up" href="https://www.youtube.com/watch?v=E9p0ZXuBhsg" target="_blank" rel="noopener noreferrer">
-          <div class="place-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Tom Steyer at Coastal Conversations" loading="lazy"><span class="place-index">03 / TOM STEYER</span></div>
-          <div class="place-meta"><h3>Tom Steyer</h3><span>October 2026</span></div>
-          <p>Whitewashed walls, curved doorways, handmade details, and a sense of place.</p>
-        </a>
+      <div class="acc" id="acc">
+        <div class="pan on" data-bg="images/andrewyang.png">
+          <div class="vname">Andrew Yang</div>
+          <div class="info"><div class="eyebrow">March 2026 · Presidential Candidate</div><h3>Andrew Yang</h3><a class="btn" href="https://www.youtube.com/watch?v=MD_fqUgYh6M" target="_blank" rel="noopener noreferrer">Watch the conversation →</a></div>
+        </div>
+        <div class="pan" data-bg="https://img.youtube.com/vi/_PWOgHmCAts/maxresdefault.jpg">
+          <div class="vname">Asher &amp; Cook</div>
+          <div class="info"><div class="eyebrow">May 2026 · NASA AFRC &amp; JPL</div><h3>Troy Asher &amp; Richard Cook</h3><a class="btn" href="https://www.youtube.com/watch?v=_PWOgHmCAts" target="_blank" rel="noopener noreferrer">Watch the conversation →</a></div>
+        </div>
+        <div class="pan" data-bg="https://img.youtube.com/vi/E9p0ZXuBhsg/maxresdefault.jpg">
+          <div class="vname">Tom Steyer</div>
+          <div class="info"><div class="eyebrow">October 2026 · Presidential Candidate</div><h3>Tom Steyer</h3><a class="btn" href="https://www.youtube.com/watch?v=E9p0ZXuBhsg" target="_blank" rel="noopener noreferrer">Watch the conversation →</a></div>
+        </div>
       </div>
     </section>
 
@@ -270,6 +300,16 @@
       .guest-form input, .guest-form textarea { background: transparent; color: inherit; }
       .guest-form button { cursor: pointer; }
     </style>
+  <section class="section" id="media">
+      <div class="section-head fade-up">
+        <div><div class="eyebrow">Press</div><h2 class="section-title">In the <em class="serif">Media</em></h2></div>
+        <p class="section-note">Coverage of Coastal Conversations and the guests we bring to campus.</p>
+      </div>
+      <div class="spot fade-up">
+        <div class="names" id="mediaNames"></div>
+        <div class="view" id="mediaView"></div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -283,6 +323,7 @@
         <a href="#events">Events</a>
         <a href="#taste">Get Involved</a>
         <a href="#sponsor">Sponsor Us</a>
+        <a href="#media">In the Media</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
@@ -303,6 +344,37 @@
       menuToggle.textContent = 'Menu';
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Events accordion
+    const acc = document.getElementById('acc');
+    acc.querySelectorAll('.pan').forEach(p => {
+      p.style.backgroundImage = `url("${p.dataset.bg}")`;
+      const open = () => acc.querySelectorAll('.pan').forEach(x => x.classList.toggle('on', x === p));
+      p.addEventListener('mouseenter', open);
+      p.addEventListener('click', open);
+    });
+
+    // In the Media: edit this list to add articles
+    const MEDIA = [
+      { pub: 'Publication Name', title: 'Article headline goes here', date: 'Month 2026', url: '#' },
+      { pub: 'Publication Name', title: 'Second article headline', date: 'Month 2026', url: '#' },
+      { pub: 'Publication Name', title: 'Third article headline', date: 'Month 2026', url: '#' }
+    ];
+    const mNames = document.getElementById('mediaNames');
+    const mView = document.getElementById('mediaView');
+    function showMedia(k) {
+      const m = MEDIA[k];
+      mView.innerHTML = `<div class="eyebrow">${m.pub} · ${m.date}</div><h3>${m.title}</h3><a class="btn" href="${m.url}" target="_blank" rel="noopener noreferrer">Read the article →</a>`;
+      mNames.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === k));
+    }
+    MEDIA.forEach((m, k) => {
+      const b = document.createElement('button');
+      b.innerHTML = `${m.pub}<small>${m.date}</small>`;
+      b.addEventListener('mouseenter', () => showMedia(k));
+      b.addEventListener('click', () => showMedia(k));
+      mNames.appendChild(b);
+    });
+    showMedia(0);
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
